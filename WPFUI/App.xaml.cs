@@ -10,8 +10,9 @@ namespace WPFUI
         {
             IProductRepository productRepository = new InMemoryProductRepository();
             ShoppingCart shoppingCart = new ShoppingCart();
-
-            var mainViewModel = new ViewModels.MainViewModel(productRepository, shoppingCart);
+			IMessageDialogService dialogService = new WpfMessageDialogService();
+			
+			var mainViewModel = new ViewModels.MainViewModel(productRepository, shoppingCart, dialogService);
 
             var mainWindow = new MainWindow
             {
