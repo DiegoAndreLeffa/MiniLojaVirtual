@@ -1,13 +1,26 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Windows;
+﻿using System.Windows;
+using Core;
+using Infrastructure;
 
-namespace WPFUI;
-
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
-public partial class App : Application
+namespace WPFUI
 {
-}
+    public partial class App : Application
+    {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            IProductRepository productRepository = new InMemoryProductRepository();
+            ShoppingCart shoppingCart = new ShoppingCart();
 
+            var mainViewModel = new ViewModels.MainViewModel(productRepository, shoppingCart);
+
+            var mainWindow = new MainWindow
+            {
+                DataContext = mainViewModel
+            };
+
+            mainWindow.Show();
+
+            base.OnStartup(e);
+        }
+    }
+}

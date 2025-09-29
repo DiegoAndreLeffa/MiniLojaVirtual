@@ -5,8 +5,53 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPFUI"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Mini Loja Virtual" Height="480" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
 
+        <DockPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Text="Produtos Disponíveis" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+            <Button DockPanel.Dock="Bottom" Content="Adicionar ao Carrinho" Command="{Binding AddToCartCommand}" Margin="0,10,0,0"/>
+            <ListBox ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding Price, StringFormat=C}" Foreground="DarkGreen"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <DockPanel Grid.Column="1">
+            <TextBlock DockPanel.Dock="Top" Text="Carrinho de Compras" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Vertical">
+                <TextBlock Text="{Binding TotalCart, StringFormat='Total: {0:C}'}" FontSize="16" FontWeight="Bold" Margin="0,10,0,0" HorizontalAlignment="Right"/>
+                <Button Content="Remover Selecionado" Command="{Binding RemoveFromCartCommand}" Margin="0,10,0,0"/>
+                <Button Content="Simular Compra" Command="{Binding SimulatePurchaseCommand}" Margin="0,5,0,0" FontWeight="Bold"/>
+            </StackPanel>
+            
+            <ListBox ItemsSource="{Binding CartItems}" SelectedItem="{Binding SelectedCartItem}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding ProductName}" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Quantity, StringFormat='x{0}'}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="{Binding TotalPrice, StringFormat=C}" Margin="10,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
     </Grid>
 </Window>
